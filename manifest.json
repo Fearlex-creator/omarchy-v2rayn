@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "sina.v2rayn",
+  "name": "v2rayN",
+  "version": "0.3.0",
+  "author": "Sina",
+  "license": "MIT",
+  "description": "Whole-computer TUN with headless subscription controls and automatic lowest latency.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "HeadlessPanel.qml"
+  },
+  "barWidget": {
+    "displayName": "v2rayN",
+    "category": "Network",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {},
+    "schema": []
+  }
+}
