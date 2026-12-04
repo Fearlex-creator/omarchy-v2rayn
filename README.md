@@ -73,7 +73,7 @@ Provider names are prefixed by subscription name to disambiguate servers.
 ## Files and maintenance
 
 - CLI: `~/.local/bin/omarchy-v2rayn`
-- Launcher icon: `~/.local/share/icons/hicolor/scalable/apps/omarchy-v2rayn.svg`
+- Launcher icon: `~/.local/share/icons/hicolor/256x256/apps/omarchy-v2rayn.png`
 - Plugin: `~/.config/omarchy/plugins/sina.v2rayn/`
 - Settings: `~/.config/omarchy-v2rayn/settings.json`
 - Core/private provider caches: `~/.local/share/omarchy-v2rayn/core/`
@@ -83,6 +83,13 @@ Provider names are prefixed by subscription name to disambiguate servers.
 XDG config and data roots are respected. Legacy v2rayN files are retained
 as a backup; the plugin never writes its profile database. Existing sources
 were migrated locally during setup. The launcher now opens the plugin.
+
+On Omarchy versions with icon sets, the installer adds matching Papercraft
+and Arcade templates under `~/.config/omarchy/icons/`. Omarchy redraws them
+using the current theme palette. Existing custom v2rayN art and Git-managed
+sets are preserved. Original and sets without a v2rayN icon show the upstream
+PNG. Icon pack authors can add `omarchy-v2rayn.svg` or
+`omarchy-v2rayn.svg.tpl` to their set to supply their own artwork.
 
 To stop and disable the plugin:
 
@@ -107,18 +114,22 @@ rm -f ~/.local/bin/omarchy-v2rayn \
   ~/.config/systemd/user/omarchy-v2rayn-refresh.service \
   ~/.config/systemd/user/omarchy-v2rayn-refresh.timer \
   ~/.local/share/applications/omarchy-v2rayn.desktop \
-  ~/.local/share/icons/hicolor/scalable/apps/omarchy-v2rayn.svg
+  ~/.local/share/icons/hicolor/256x256/apps/omarchy-v2rayn.png
 systemctl --user daemon-reload
 ```
+
+If you installed the bundled icon templates, you can remove those copies
+from `~/.config/omarchy/icons/papercraft/` and `~/.config/omarchy/icons/arcade/`
+and redraw the active icon set with `omarchy theme set icons`.
 
 The plugin copy can then be removed with `omarchy plugin remove sina.v2rayn`.
 Source checks: `python3 -m unittest discover -s tests -v` and
 `omarchy plugin validate .`.
 
 Plugin: MIT. Mihomo and v2rayN retain their upstream GPL licenses.
-The Papercraft-style launcher icon is a vector adaptation of the
+The fallback image is the
 [v2rayN 7.24.9 Linux icon by 2dust](https://github.com/2dust/v2rayN/blob/7.24.9/v2rayN/v2rayN.Desktop/v2rayN.png).
-The adaptation retains the original mark and rings with new colors and shadows, and is distributed under
+It and the Papercraft and Arcade templates derived from it are distributed under
 [GPL-3.0](assets/COPYING.v2rayN).
 
 References: [Mihomo URL-test](https://wiki.metacubex.one/en/config/proxy-groups/url-test/),
