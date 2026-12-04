@@ -50,8 +50,12 @@ sys.path.insert(0,str(source/'scripts'))
 import control
 control.system_proxy(False)
 plugin.mkdir(parents=True,exist_ok=True)
-for name in ['HeadlessPanel.qml','manifest.json','README.md','LICENSE']:
+for name in ['HeadlessPanel.qml','LauncherIcon.qml','manifest.json','README.md','LICENSE']:
     shutil.copy2(source/name,plugin/name)
+(plugin / 'assets').mkdir(exist_ok=True)
+icon_asset = source / 'assets/omarchy-v2rayn.png'
+shutil.copy2(icon_asset, plugin / 'assets' / icon_asset.name)
+shutil.copy2(source / 'assets/COPYING.v2rayN', plugin / 'assets/COPYING.v2rayN')
 (plugin/'scripts').mkdir(exist_ok=True)
 for name in ['control.py','subscriptions.py']:
     shutil.copy2(source/'scripts'/name,plugin/'scripts'/name)
@@ -67,7 +71,7 @@ def quote(path): return '"'+str(path).replace('\\','\\\\').replace('"','\\"').re
 (units/'omarchy-v2rayn-refresh.timer').write_text('[Unit]\nDescription=Hourly proxy subscription refresh\n\n[Timer]\nOnBootSec=10min\nOnUnitActiveSec=1h\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n')
 icons = data / 'icons/hicolor/256x256/apps'
 icons.mkdir(parents=True, exist_ok=True)
-shutil.copy2(source / 'assets/omarchy-v2rayn.png', icons / 'omarchy-v2rayn.png')
+shutil.copy2(icon_asset, icons / icon_asset.name)
 applications=data/'applications';applications.mkdir(parents=True,exist_ok=True)
 (applications/'omarchy-v2rayn.desktop').write_text(
     '[Desktop Entry]\n'

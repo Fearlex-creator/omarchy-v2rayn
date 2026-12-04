@@ -3,7 +3,7 @@
 The Omarchy panel is the only GUI. A Python CLI controls the standalone
 Mihomo core bundled by v2rayN; the v2rayN desktop application is not used.
 
-- Connect/disconnect from the bar; right-click N to toggle.
+- Right-click the v2rayN icon in the bar to connect or disconnect.
 - Search servers and click one to select it immediately.
 - Auto selects the lowest measured working latency and retests every 3 minutes.
 - Test all runs a fresh group test. Manual selection stays manual until Auto is clicked.
@@ -85,11 +85,12 @@ as a backup; the plugin never writes its profile database. Existing sources
 were migrated locally during setup. The launcher now opens the plugin.
 
 On Omarchy versions with icon sets, the installer adds matching Papercraft
-and Arcade templates under `~/.config/omarchy/icons/`. Omarchy redraws them
-using the current theme palette. Existing custom v2rayN art and Git-managed
-sets are preserved. Original and sets without a v2rayN icon show the upstream
-PNG. Icon pack authors can add `omarchy-v2rayn.svg` or
-`omarchy-v2rayn.svg.tpl` to their set to supply their own artwork.
+and Arcade templates under `~/.config/omarchy/icons/`. The application
+launcher and bar widget use those icons as Omarchy redraws them with the
+current theme palette. Existing custom v2rayN art and Git-managed sets are
+preserved. Original and sets without a v2rayN icon show the upstream PNG.
+Icon pack authors can add `omarchy-v2rayn.svg` or `omarchy-v2rayn.svg.tpl`
+to their set to supply their own artwork.
 
 To stop and disable the plugin:
 

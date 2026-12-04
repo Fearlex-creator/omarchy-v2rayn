@@ -85,7 +85,11 @@ Panel {
         bar: root.bar
         tooltipText: "↓ " + root.speed(root.rates.down) + "  ↑ " + root.speed(root.rates.up) + " · v2rayN · " + (root.snapshot.running ? (root.snapshot.ready ? "Connected" : "Testing servers") : "Disconnected")
         iconComponent: Component {
-            Text { text: "N"; font.family: root.family; font.pixelSize: Style.font.body; font.bold: true; color: root.snapshot.ready ? Color.accent : root.ink; opacity: root.snapshot.running ? 1 : 0.5; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+            LauncherIcon {
+                width: barButton.opticalSize
+                height: width
+                opacity: !root.snapshot.running ? 0.5 : (root.snapshot.ready ? 1 : 0.75)
+            }
         }
         onPressed: function(code) { if (code===Qt.RightButton) { if (root.snapshot.running) root.disconnectNow(); else root.act("connect") } else root.toggle() }
     }
