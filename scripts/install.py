@@ -50,8 +50,12 @@ sys.path.insert(0,str(source/'scripts'))
 import control
 control.system_proxy(False)
 plugin.mkdir(parents=True,exist_ok=True)
-for name in ['HeadlessPanel.qml','manifest.json','README.md','LICENSE']:
+for name in ['HeadlessPanel.qml','LauncherIcon.qml','manifest.json','README.md','LICENSE']:
     shutil.copy2(source/name,plugin/name)
+(plugin / 'assets').mkdir(exist_ok=True)
+icon_asset = source / 'assets/omarchy-v2rayn.png'
+shutil.copy2(icon_asset, plugin / 'assets' / icon_asset.name)
+shutil.copy2(source / 'assets/COPYING.v2rayN', plugin / 'assets/COPYING.v2rayN')
 (plugin/'scripts').mkdir(exist_ok=True)
 for name in ['control.py','subscriptions.py']:
     shutil.copy2(source/'scripts'/name,plugin/'scripts'/name)
@@ -65,8 +69,40 @@ def quote(path): return '"'+str(path).replace('\\','\\\\').replace('"','\\"').re
 # The tunnel runs in the dedicated system unit; refresh still runs unprivileged.
 (units/'omarchy-v2rayn-refresh.service').write_text('[Unit]\nDescription=Refresh Omarchy proxy subscriptions\n\n[Service]\nType=oneshot\nExecStart='+quote(cli)+' refresh\nUMask=0077\nTimeoutStartSec=5min\n')
 (units/'omarchy-v2rayn-refresh.timer').write_text('[Unit]\nDescription=Hourly proxy subscription refresh\n\n[Timer]\nOnBootSec=10min\nOnUnitActiveSec=1h\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n')
+icons = data / 'icons/hicolor/256x256/apps'
+icons.mkdir(parents=True, exist_ok=True)
+shutil.copy2(icon_asset, icons / icon_asset.name)
 applications=data/'applications';applications.mkdir(parents=True,exist_ok=True)
-(applications/'omarchy-v2rayn.desktop').write_text('[Desktop Entry]\nType=Application\nName=v2rayN\nComment=Headless proxy controls\nExec=omarchy-shell sina.v2rayn open\nIcon=network-vpn\nTerminal=false\nCategories=Network;\n')
+(applications/'omarchy-v2rayn.desktop').write_text(
+    '[Desktop Entry]\n'
+    'Type=Application\n'
+    'Name=v2rayN\n'
+    'Comment=Headless proxy controls\n'
+    'Exec=omarchy-shell sina.v2rayn open\n'
+    'Icon=omarchy-v2rayn\n'
+    'Terminal=false\n'
+    'Categories=Network;\n'
+)
+icon_renderer = shutil.which('omarchy-theme-set-icons')
+if icon_renderer:
+    # The Omarchy renderer looks for user icon sets under HOME, even with a custom XDG_CONFIG_HOME.
+    user_sets = Path.home() / '.config/omarchy/icons'
+    template_name = 'omarchy-v2rayn.svg.tpl'
+    for name in ('papercraft', 'arcade'):
+        icon_set = user_sets / name
+        if icon_set.is_symlink() or (icon_set / '.git').exists():
+            continue
+        if os.path.lexists(icon_set / 'omarchy-v2rayn.svg'):
+            continue
+        icon_set.mkdir(parents=True, exist_ok=True)
+        template = (source / 'assets/icons' / name / template_name).read_bytes()
+        try:
+            with (icon_set / template_name).open('xb') as destination:
+                destination.write(template)
+        except FileExistsError:
+            pass
+    if os.environ.get('OMARCHY_PATH'):
+        subprocess.run([icon_renderer], check=False)
 subprocess.run(['omarchy','plugin','validate',str(plugin)],check=True)
 subprocess.run(['systemctl','--user','daemon-reload'],check=True)
 subprocess.run(['systemctl','--user','enable','--now','omarchy-v2rayn-refresh.timer'],check=True)
