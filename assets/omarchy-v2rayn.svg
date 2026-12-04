@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+  <title>v2rayN</title>
+  <desc>The v2rayN Linux launcher mark, with blue rings and hard shadows in Omarchy's Papercraft style.</desc>
+  <!-- Adapted from 2dust/v2rayN's v2rayN.png in release 7.24.9. See COPYING.v2rayN. -->
+  <defs>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#84c2df"/>
+      <stop offset="1" stop-color="#4a8ab6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="132" r="112" fill="#102b3e"/>
+  <circle cx="128" cy="124" r="112" fill="url(#badge)"/>
+  <circle cx="128" cy="124" r="95" fill="#427fa6"/>
+  <circle cx="128" cy="124" r="80" fill="#306786"/>
+  <circle cx="128" cy="124" r="66" fill="#26536f"/>
+  <path d="M58 69H102V126L159 69H209L73 205V87H58Z" fill="#153347" transform="translate(0 7)"/>
+  <path d="M58 69H102V126L159 69H209L73 205V87H58Z" fill="#f5fbff"/>
+</svg>

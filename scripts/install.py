@@ -65,8 +65,20 @@ def quote(path): return '"'+str(path).replace('\\','\\\\').replace('"','\\"').re
 # The tunnel runs in the dedicated system unit; refresh still runs unprivileged.
 (units/'omarchy-v2rayn-refresh.service').write_text('[Unit]\nDescription=Refresh Omarchy proxy subscriptions\n\n[Service]\nType=oneshot\nExecStart='+quote(cli)+' refresh\nUMask=0077\nTimeoutStartSec=5min\n')
 (units/'omarchy-v2rayn-refresh.timer').write_text('[Unit]\nDescription=Hourly proxy subscription refresh\n\n[Timer]\nOnBootSec=10min\nOnUnitActiveSec=1h\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n')
+icons = data / 'icons/hicolor/scalable/apps'
+icons.mkdir(parents=True, exist_ok=True)
+shutil.copy2(source / 'assets/omarchy-v2rayn.svg', icons / 'omarchy-v2rayn.svg')
 applications=data/'applications';applications.mkdir(parents=True,exist_ok=True)
-(applications/'omarchy-v2rayn.desktop').write_text('[Desktop Entry]\nType=Application\nName=v2rayN\nComment=Headless proxy controls\nExec=omarchy-shell sina.v2rayn open\nIcon=network-vpn\nTerminal=false\nCategories=Network;\n')
+(applications/'omarchy-v2rayn.desktop').write_text(
+    '[Desktop Entry]\n'
+    'Type=Application\n'
+    'Name=v2rayN\n'
+    'Comment=Headless proxy controls\n'
+    'Exec=omarchy-shell sina.v2rayn open\n'
+    'Icon=omarchy-v2rayn\n'
+    'Terminal=false\n'
+    'Categories=Network;\n'
+)
 subprocess.run(['omarchy','plugin','validate',str(plugin)],check=True)
 subprocess.run(['systemctl','--user','daemon-reload'],check=True)
 subprocess.run(['systemctl','--user','enable','--now','omarchy-v2rayn-refresh.timer'],check=True)

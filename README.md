@@ -73,6 +73,7 @@ Provider names are prefixed by subscription name to disambiguate servers.
 ## Files and maintenance
 
 - CLI: `~/.local/bin/omarchy-v2rayn`
+- Launcher icon: `~/.local/share/icons/hicolor/scalable/apps/omarchy-v2rayn.svg`
 - Plugin: `~/.config/omarchy/plugins/sina.v2rayn/`
 - Settings: `~/.config/omarchy-v2rayn/settings.json`
 - Core/private provider caches: `~/.local/share/omarchy-v2rayn/core/`
@@ -105,7 +106,8 @@ sudo systemctl daemon-reload
 rm -f ~/.local/bin/omarchy-v2rayn \
   ~/.config/systemd/user/omarchy-v2rayn-refresh.service \
   ~/.config/systemd/user/omarchy-v2rayn-refresh.timer \
-  ~/.local/share/applications/omarchy-v2rayn.desktop
+  ~/.local/share/applications/omarchy-v2rayn.desktop \
+  ~/.local/share/icons/hicolor/scalable/apps/omarchy-v2rayn.svg
 systemctl --user daemon-reload
 ```
 
@@ -114,6 +116,10 @@ Source checks: `python3 -m unittest discover -s tests -v` and
 `omarchy plugin validate .`.
 
 Plugin: MIT. Mihomo and v2rayN retain their upstream GPL licenses.
+The Papercraft-style launcher icon is a vector adaptation of the
+[v2rayN 7.24.9 Linux icon by 2dust](https://github.com/2dust/v2rayN/blob/7.24.9/v2rayN/v2rayN.Desktop/v2rayN.png).
+The adaptation retains the original mark and rings with new colors and shadows, and is distributed under
+[GPL-3.0](assets/COPYING.v2rayN).
 
 References: [Mihomo URL-test](https://wiki.metacubex.one/en/config/proxy-groups/url-test/),
 [controller API](https://wiki.metacubex.one/en/api/),
